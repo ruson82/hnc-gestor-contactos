@@ -1,0 +1,27 @@
+:root { font-family: system-ui, sans-serif; color: #1c2733; background: #f4f6f8; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+header { background: #193b57; color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+header a { color: white; text-decoration: none; }
+.marca { font-weight: 700; font-size: 1.1rem; }
+header form { display: flex; gap: 0.8rem; align-items: center; margin: 0; }
+.usuario { opacity: 0.85; }
+button.enlace { background: none; border: none; color: #cfe6ff; cursor: pointer; text-decoration: underline; font-size: 1rem; }
+main { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+h1 { margin-top: 0; }
+.tarjeta { background: white; padding: 1.5rem; border: 1px solid #d8e0e8; border-radius: 8px; max-width: 520px; }
+label { display: block; margin-bottom: 1rem; font-weight: 600; }
+input, textarea { display: block; width: 100%; padding: 0.55rem; margin-top: 0.25rem; border: 1px solid #b9c6d2; border-radius: 4px; font: inherit; }
+button[type="submit"] { background: #1a6fb0; color: white; border: none; padding: 0.6rem 1.1rem; border-radius: 4px; cursor: pointer; font: inherit; }
+.errores { background: #ffe9e9; border: 1px solid #e3a2a2; color: #8a1f1f; padding: 1rem 1rem 1rem 2rem; border-radius: 6px; }
+.ayuda { color: #5c6b78; font-size: 0.9rem; }
+table { width: 100%; border-collapse: collapse; background: white; }
+th, td { text-align: left; padding: 0.6rem; border-bottom: 1px solid #dde4ea; }
+.acciones { display: flex; gap: 0.5rem; }
+button.peligro { background: #a33131; }
+a.boton { display: inline-block; background: #1a6fb0; color: white; text-decoration: none; padding: 0.55rem 1rem; border-radius: 4px; margin-bottom: 1rem; }
+.buscar { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+.buscar input { margin: 0; }
+.detalle dt { font-weight: 700; margin-top: 0.8rem; }
+.detalle dd { margin: 0.2rem 0 0; }
+.foto { max-width: 220px; border-radius: 6px; display: block; margin-top: 0.5rem; }

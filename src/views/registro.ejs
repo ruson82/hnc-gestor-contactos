@@ -1,0 +1,21 @@
+<% titulo = 'Registro' %>
+<%- include('partials/header') %>
+<h1>Crear usuario</h1>
+
+<% if (errores.length) { %>
+  <ul class="errores">
+    <% errores.forEach((e) => { %><li><%= e %></li><% }); %>
+  </ul>
+<% } %>
+
+<form method="post" action="/registro" class="tarjeta">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <label>Usuario
+    <input name="username" value="<%= valores.username || '' %>" required minlength="3" maxlength="40">
+  </label>
+  <label>Contraseña
+    <input type="password" name="password" required minlength="8" autocomplete="new-password">
+  </label>
+  <button type="submit">Crear cuenta</button>
+</form>
+<%- include('partials/footer') %>

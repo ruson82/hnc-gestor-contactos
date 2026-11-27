@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= typeof titulo === 'string' ? titulo : 'Gestor de contactos' %> · HNC</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header>
+    <a class="marca" href="/">HNC · Contactos</a>
+    <% if (usuario) { %>
+      <form method="post" action="/logout">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <span class="usuario"><%= usuario.username %></span>
+        <button type="submit" class="enlace">Cerrar sesión</button>
+      </form>
+    <% } %>
+  </header>
+  <main>
