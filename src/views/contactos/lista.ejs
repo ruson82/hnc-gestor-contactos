@@ -1,0 +1,39 @@
+<% titulo = 'Contactos' %>
+<%- include('../partials/header') %>
+<h1>Contactos</h1>
+
+<a class="boton" href="/contactos/nuevo">Nuevo contacto</a>
+
+<form class="buscar" method="get" action="/contactos">
+  <input name="q" value="<%= q %>" placeholder="Buscar por nombre, apellido o DNI">
+  <button type="submit">Buscar</button>
+</form>
+
+<% if (contactos.length === 0) { %>
+  <p>No hay contactos que coincidan.</p>
+<% } else { %>
+  <table>
+    <thead>
+      <tr><th>Foto</th><th>Nombres</th><th>Apellidos</th><th>DNI</th><th>Acciones</th></tr>
+    </thead>
+    <tbody>
+      <% contactos.forEach((c) => { %>
+        <tr>
+          <td><img class="foto" style="max-width:48px" src="/fotos/<%= c.id %>" alt="Foto de <%= c.nombres %>"></td>
+          <td><%= c.nombres %></td>
+          <td><%= c.apellidos %></td>
+          <td><%= c.dni %></td>
+          <td class="acciones">
+            <a href="/contactos/<%= c.id %>">Ver</a>
+            <a href="/contactos/<%= c.id %>/editar">Editar</a>
+            <form method="post" action="/contactos/<%= c.id %>/eliminar">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <button type="submit" class="peligro" onclick="return confirm('¿Eliminar este contacto?')">Eliminar</button>
+            </form>
+          </td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+<% } %>
+<%- include('../partials/footer') %>

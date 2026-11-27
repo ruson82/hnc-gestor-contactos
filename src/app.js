@@ -8,6 +8,7 @@ const session = require('express-session');
 const SQLiteStore = require('connect-sqlite3')(session);
 const { generarToken } = require('./csrf');
 const { router: rutasAuth } = require('./routes/auth');
+const rutasContactos = require('./routes/contacts');
 
 const app = express();
 const rutaDb = path.resolve(process.cwd(), process.env.DB_PATH || './data/contactos.db');
@@ -40,6 +41,7 @@ app.use((req, res, next) => {
 
 app.get('/', (req, res) => res.redirect(req.session.usuario ? '/contactos' : '/login'));
 app.use(rutasAuth);
+app.use(rutasContactos);
 
 app.use((req, res) => {
   res.status(404).render('error', { titulo: 'No encontrado', mensaje: 'La página solicitada no existe.' });

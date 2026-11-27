@@ -1,0 +1,34 @@
+<% titulo = titulo || 'Contacto' %>
+<%- include('../partials/header') %>
+<h1><%= titulo %></h1>
+
+<% if (errores.length) { %>
+  <ul class="errores">
+    <% errores.forEach((e) => { %><li><%= e %></li><% }); %>
+  </ul>
+<% } %>
+
+<form method="post" action="<%= accion %>" enctype="multipart/form-data" class="tarjeta" style="max-width:640px">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <label>Nombres
+    <input name="nombres" value="<%= contacto.nombres || '' %>" required minlength="2" maxlength="80">
+  </label>
+  <label>Apellidos
+    <input name="apellidos" value="<%= contacto.apellidos || '' %>" required minlength="2" maxlength="80">
+  </label>
+  <label>DNI (8 dígitos)
+    <input name="dni" value="<%= contacto.dni || '' %>" required inputmode="numeric" pattern="[0-9]{8}">
+  </label>
+  <label>Teléfonos (uno por línea: 9 dígitos empezando en 9, o 7 empezando en 0)
+    <textarea name="telefonos" rows="3"><%= (contacto.telefonos || []).join('\n') %></textarea>
+  </label>
+  <label>Correos (uno por línea)
+    <textarea name="correos" rows="3"><%= (contacto.correos || []).join('\n') %></textarea>
+  </label>
+  <label>Foto JPEG o PNG (máximo 2 MB)
+    <input type="file" name="foto" accept="image/jpeg,image/png">
+  </label>
+  <button type="submit">Guardar</button>
+  <a href="/contactos">Cancelar</a>
+</form>
+<%- include('../partials/footer') %>

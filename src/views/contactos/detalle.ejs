@@ -1,0 +1,21 @@
+<% titulo = titulo || 'Detalle del contacto' %>
+<%- include('../partials/header') %>
+<h1><%= contacto.nombres %> <%= contacto.apellidos %></h1>
+
+<div style="display:flex; gap:2rem; align-items:flex-start">
+  <img class="foto" src="/fotos/<%= contacto.id %>" alt="Foto de <%= contacto.nombres %>">
+  <dl class="detalle">
+    <dt>DNI</dt><dd><%= contacto.dni %></dd>
+    <dt>Teléfonos</dt>
+    <dd><% contacto.telefonos.forEach((t) => { %><span><%= t %></span><br><% }); %></dd>
+    <dt>Correos</dt>
+    <dd><% contacto.correos.forEach((c) => { %><span><%= c %></span><br><% }); %></dd>
+    <dt>Registrado</dt><dd><%= contacto.created_at %></dd>
+  </dl>
+</div>
+
+<p>
+  <a class="boton" href="/contactos/<%= contacto.id %>/editar">Editar</a>
+  <a href="/contactos">Volver a la lista</a>
+</p>
+<%- include('../partials/footer') %>
