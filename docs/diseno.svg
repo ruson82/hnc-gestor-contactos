@@ -1,110 +1,95 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="4400" height="900" viewBox="0 0 4400 900">
-  <defs>
-    <style>
-      .titulo { font-family: Inter, Arial, sans-serif; font-size: 26px; font-weight: 700; fill: #1C2733; }
-      .encabezado { font-family: Inter, Arial, sans-serif; font-size: 22px; font-weight: 700; fill: #FFFFFF; }
-      .etiqueta { font-family: Inter, Arial, sans-serif; font-size: 15px; font-weight: 600; fill: #1C2733; }
-      .texto { font-family: Inter, Arial, sans-serif; font-size: 15px; fill: #1C2733; }
-      .pequeno { font-family: Inter, Arial, sans-serif; font-size: 13px; fill: #5C6B78; }
-      .boton { font-family: Inter, Arial, sans-serif; font-size: 15px; font-weight: 600; fill: #FFFFFF; }
-      .columna { font-family: Inter, Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #526677; letter-spacing: 0.03em; }
-      .exito { font-family: Inter, Arial, sans-serif; font-size: 15px; font-weight: 600; fill: #1D6338; }
-    </style>
-  </defs>
-
   <g id="pantalla-login">
     <rect x="0" y="0" width="1440" height="900" fill="#F4F6F8"/>
     <rect x="0" y="0" width="1440" height="72" fill="#193B57"/>
-    <text x="32" y="45" class="encabezado">HNC · Contactos</text>
+    <text x="32" y="45" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">HNC · Contactos</text>
 
     <rect x="470" y="220" width="500" height="380" rx="12" fill="#FFFFFF" stroke="#D8E0E8"/>
-    <text x="510" y="282" class="titulo">Iniciar sesión</text>
+    <text x="510" y="282" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#1C2733">Iniciar sesión</text>
 
-    <text x="510" y="330" class="etiqueta">Usuario</text>
+    <text x="510" y="330" font-family="Arial, sans-serif" font-size="15" font-weight="600" fill="#1C2733">Usuario</text>
     <rect x="510" y="342" width="420" height="46" rx="6" fill="#FFFFFF" stroke="#B9C6D2"/>
-    <text x="525" y="371" class="pequeno">demo</text>
+    <text x="525" y="371" font-family="Arial, sans-serif" font-size="13" fill="#5C6B78">demo</text>
 
-    <text x="510" y="420" class="etiqueta">Contraseña</text>
+    <text x="510" y="420" font-family="Arial, sans-serif" font-size="15" font-weight="600" fill="#1C2733">Contraseña</text>
     <rect x="510" y="432" width="420" height="46" rx="6" fill="#FFFFFF" stroke="#B9C6D2"/>
-    <text x="525" y="461" class="pequeno">Demo12345!</text>
+    <text x="525" y="461" font-family="Arial, sans-serif" font-size="13" fill="#5C6B78">Demo12345!</text>
 
     <rect x="510" y="505" width="420" height="50" rx="6" fill="#1A6FB0"/>
-    <text x="700" y="536" class="boton" text-anchor="middle">Entrar</text>
-
-    <text x="510" y="580" class="pequeno">¿No tienes cuenta? Regístrate</text>
+    <text x="720" y="536" font-family="Arial, sans-serif" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">Entrar</text>
+    <text x="510" y="580" font-family="Arial, sans-serif" font-size="13" fill="#5C6B78">¿No tienes cuenta? Regístrate</text>
   </g>
 
   <g id="pantalla-lista">
     <rect x="1480" y="0" width="1440" height="900" fill="#F4F6F8"/>
     <rect x="1480" y="0" width="1440" height="72" fill="#193B57"/>
-    <text x="1512" y="45" class="encabezado">HNC · Contactos</text>
-    <text x="2700" y="45" class="texto" fill="#FFFFFF" opacity="0.85">demo</text>
-    <text x="2760" y="45" class="texto" fill="#CFE6FF" text-decoration="underline">Cerrar sesión</text>
+    <text x="1512" y="45" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">HNC · Contactos</text>
+    <text x="2700" y="45" font-family="Arial, sans-serif" font-size="15" fill="#FFFFFF">demo</text>
+    <text x="2760" y="45" font-family="Arial, sans-serif" font-size="15" fill="#CFE6FF">Cerrar sesión</text>
 
-    <text x="1520" y="125" class="titulo">Contactos</text>
+    <text x="1520" y="125" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#1C2733">Contactos</text>
     <rect x="1520" y="145" width="170" height="46" rx="6" fill="#1A6FB0"/>
-    <text x="1605" y="175" class="boton" text-anchor="middle">Nuevo contacto</text>
+    <text x="1605" y="175" font-family="Arial, sans-serif" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">Nuevo contacto</text>
 
     <rect x="1520" y="215" width="1360" height="48" rx="8" fill="#E8F6EE" stroke="#A8D8BC"/>
-    <text x="1540" y="246" class="exito">Contacto creado correctamente.</text>
+    <text x="1540" y="246" font-family="Arial, sans-serif" font-size="15" font-weight="600" fill="#1D6338">Contacto creado correctamente.</text>
 
     <rect x="1520" y="285" width="1360" height="48" rx="6" fill="#FFFFFF" stroke="#B9C6D2"/>
-    <text x="1540" y="316" class="pequeno">Buscar por nombre, apellido o DNI</text>
+    <text x="1540" y="316" font-family="Arial, sans-serif" font-size="13" fill="#5C6B78">Buscar por nombre, apellido o DNI</text>
     <rect x="2820" y="285" width="60" height="48" rx="6" fill="#1A6FB0"/>
-    <text x="2850" y="316" class="boton" text-anchor="middle">Buscar</text>
+    <text x="2850" y="316" font-family="Arial, sans-serif" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">Buscar</text>
 
     <rect x="1520" y="355" width="1360" height="48" fill="#F7F9FB" stroke="#DDE4EA"/>
-    <text x="1540" y="386" class="columna">FOTO</text>
-    <text x="1640" y="386" class="columna">NOMBRES</text>
-    <text x="1820" y="386" class="columna">APELLIDOS</text>
-    <text x="2020" y="386" class="columna">DNI</text>
-    <text x="2180" y="386" class="columna">ACCIONES</text>
+    <text x="1540" y="386" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#526677">FOTO</text>
+    <text x="1640" y="386" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#526677">NOMBRES</text>
+    <text x="1820" y="386" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#526677">APELLIDOS</text>
+    <text x="2020" y="386" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#526677">DNI</text>
+    <text x="2180" y="386" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#526677">ACCIONES</text>
 
     <rect x="1520" y="403" width="1360" height="64" fill="#FFFFFF" stroke="#DDE4EA"/>
     <rect x="1540" y="413" width="44" height="44" rx="6" fill="#D8E0E8"/>
-    <text x="1640" y="442" class="texto">Jose Marcos</text>
-    <text x="1820" y="442" class="texto">Huerta Castillo</text>
-    <text x="2020" y="442" class="texto">13234567</text>
-    <text x="2180" y="442" class="texto">Ver   Editar   Eliminar</text>
+    <text x="1640" y="442" font-family="Arial, sans-serif" font-size="15" fill="#1C2733">Jose Marcos</text>
+    <text x="1820" y="442" font-family="Arial, sans-serif" font-size="15" fill="#1C2733">Huerta Castillo</text>
+    <text x="2020" y="442" font-family="Arial, sans-serif" font-size="15" fill="#1C2733">13234567</text>
+    <text x="2180" y="442" font-family="Arial, sans-serif" font-size="15" fill="#1C2733">Ver   Editar   Eliminar</text>
   </g>
 
   <g id="pantalla-formulario">
     <rect x="2960" y="0" width="1440" height="900" fill="#F4F6F8"/>
     <rect x="2960" y="0" width="1440" height="72" fill="#193B57"/>
-    <text x="2992" y="45" class="encabezado">HNC · Contactos</text>
-    <text x="4180" y="45" class="texto" fill="#FFFFFF" opacity="0.85">demo</text>
-    <text x="4240" y="45" class="texto" fill="#CFE6FF" text-decoration="underline">Cerrar sesión</text>
+    <text x="2992" y="45" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">HNC · Contactos</text>
+    <text x="4180" y="45" font-family="Arial, sans-serif" font-size="15" fill="#FFFFFF">demo</text>
+    <text x="4240" y="45" font-family="Arial, sans-serif" font-size="15" fill="#CFE6FF">Cerrar sesión</text>
 
-    <text x="3000" y="125" class="titulo">Nuevo contacto</text>
-
+    <text x="3000" y="125" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#1C2733">Nuevo contacto</text>
     <rect x="3000" y="150" width="1360" height="650" rx="10" fill="#FFFFFF" stroke="#D8E0E8"/>
 
-    <text x="3030" y="200" class="etiqueta">Nombres</text>
+    <text x="3030" y="200" font-family="Arial, sans-serif" font-size="15" font-weight="600" fill="#1C2733">Nombres</text>
     <rect x="3030" y="212" width="1300" height="44" rx="6" fill="#FFFFFF" stroke="#B9C6D2"/>
-    <text x="3045" y="241" class="pequeno">Ana</text>
+    <text x="3045" y="241" font-family="Arial, sans-serif" font-size="13" fill="#5C6B78">Ana</text>
 
-    <text x="3030" y="290" class="etiqueta">Apellidos</text>
+    <text x="3030" y="290" font-family="Arial, sans-serif" font-size="15" font-weight="600" fill="#1C2733">Apellidos</text>
     <rect x="3030" y="302" width="1300" height="44" rx="6" fill="#FFFFFF" stroke="#B9C6D2"/>
-    <text x="3045" y="331" class="pequeno">Pérez</text>
+    <text x="3045" y="331" font-family="Arial, sans-serif" font-size="13" fill="#5C6B78">Pérez</text>
 
-    <text x="3030" y="380" class="etiqueta">DNI (8 dígitos)</text>
+    <text x="3030" y="380" font-family="Arial, sans-serif" font-size="15" font-weight="600" fill="#1C2733">DNI (8 dígitos)</text>
     <rect x="3030" y="392" width="1300" height="44" rx="6" fill="#FFFFFF" stroke="#B9C6D2"/>
-    <text x="3045" y="421" class="pequeno">12345678</text>
+    <text x="3045" y="421" font-family="Arial, sans-serif" font-size="13" fill="#5C6B78">12345678</text>
 
-    <text x="3030" y="470" class="etiqueta">Teléfonos (uno por línea: 9 dígitos empezando en 9, o 7 empezando en 0)</text>
+    <text x="3030" y="470" font-family="Arial, sans-serif" font-size="15" font-weight="600" fill="#1C2733">Teléfonos (uno por línea: 9 dígitos empezando en 9, o 7 empezando en 0)</text>
     <rect x="3030" y="482" width="1300" height="84" rx="6" fill="#FFFFFF" stroke="#B9C6D2"/>
-    <text x="3045" y="511" class="pequeno">987654321</text>
+    <text x="3045" y="511" font-family="Arial, sans-serif" font-size="13" fill="#5C6B78">987654321</text>
 
-    <text x="3030" y="600" class="etiqueta">Correos (uno por línea)</text>
+    <text x="3030" y="600" font-family="Arial, sans-serif" font-size="15" font-weight="600" fill="#1C2733">Correos (uno por línea)</text>
     <rect x="3030" y="612" width="1300" height="84" rx="6" fill="#FFFFFF" stroke="#B9C6D2"/>
-    <text x="3045" y="641" class="pequeno">ana@ejemplo.com</text>
+    <text x="3045" y="641" font-family="Arial, sans-serif" font-size="13" fill="#5C6B78">ana@ejemplo.com</text>
 
-    <text x="3030" y="730" class="etiqueta">Foto JPEG o PNG (máximo 2 MB)</text>
+    <text x="3030" y="730" font-family="Arial, sans-serif" font-size="15" font-weight="600" fill="#1C2733">Foto JPEG o PNG (máximo 2 MB)</text>
     <rect x="3030" y="742" width="1300" height="44" rx="6" fill="#FFFFFF" stroke="#B9C6D2"/>
-    <text x="3045" y="771" class="pequeno">Seleccionar archivo</text>
+    <text x="3045" y="771" font-family="Arial, sans-serif" font-size="13" fill="#5C6B78">Seleccionar archivo</text>
 
     <rect x="3030" y="810" width="150" height="46" rx="6" fill="#1A6FB0"/>
-    <text x="3105" y="840" class="boton" text-anchor="middle">Guardar</text>
-    <text x="3200" y="840" class="texto">Cancelar</text>
+    <text x="3105" y="840" font-family="Arial, sans-serif" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">Guardar</text>
+    <text x="3200" y="840" font-family="Arial, sans-serif" font-size="15" fill="#1C2733">Cancelar</text>
   </g>
 </svg>
