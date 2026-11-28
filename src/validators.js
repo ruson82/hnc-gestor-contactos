@@ -49,7 +49,18 @@ function validarTelefono(valor, errores, etiqueta = 'Teléfono') {
 
 function validarCorreo(valor, errores, etiqueta = 'Correo') {
   const correo = String(valor ?? '').trim().toLowerCase();
-  if (correo.length > 120 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo)) {
+  const partes = correo.split('@');
+  const local = partes[0] ?? '';
+  const dominio = partes[1] ?? '';
+  const etiquetas = dominio.split('.');
+
+  // Se rechazan puntos consecutivos o en los extremos, etiquetas vacías y TLD de un carácter.
+  const localValido = /^[^\s@]+$/.test(local) && !local.startsWith('.') && !local.endsWith('.') && !local.includes('..');
+  const dominioValido = etiquetas.length >= 2
+    && etiquetas.every((etiqueta) => /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/.test(etiqueta))
+    && etiquetas[etiquetas.length - 1].length >= 2;
+
+  if (correo.length > 120 || partes.length !== 2 || !localValido || !dominioValido) {
     errores.push(`${etiqueta} no tiene un formato válido.`);
   }
   return correo;

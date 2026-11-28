@@ -38,11 +38,29 @@ test('los teléfonos peruanos aceptan celular de 9 dígitos y fijo de 7', () => 
   assert.equal(errores.length, 1);
 });
 
-test('el correo exige formato básico', () => {
+test('el correo exige formato válido y se normaliza', () => {
   const errores = [];
   assert.equal(v.validarCorreo('ANA@EJEMPLO.COM', errores), 'ana@ejemplo.com');
-  v.validarCorreo('sin-arroba', errores);
-  assert.equal(errores.length, 1);
+  assert.equal(errores.length, 0);
+});
+
+test('el correo rechaza casos borde', () => {
+  const invalidos = [
+    'sin-arroba',
+    'ana@ejemplo..com',
+    'ana@.ejemplo.com',
+    '.ana@ejemplo.com',
+    'ana.@ejemplo.com',
+    'ana@ejemplo.c',
+    'ana@-ejemplo.com',
+    'ana@ejemplo.com.',
+    'ana dos@ejemplo.com'
+  ];
+  invalidos.forEach((correo) => {
+    const errores = [];
+    v.validarCorreo(correo, errores);
+    assert.equal(errores.length, 1, `debería rechazar: ${correo}`);
+  });
 });
 
 test('un contacto sin teléfono ni correo se rechaza', () => {
