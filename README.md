@@ -78,7 +78,7 @@ La alta, la edición y sus teléfonos/correos se guardan dentro de una **transac
 
 ### Interfaz
 
-Plantillas EJS y CSS propio, sin framework frontend. El borrado pide confirmación antes de enviarse y el listado admite desplazamiento horizontal en pantallas estrechas. Tras crear, editar o eliminar se muestra un aviso breve guardado en la sesión y consumido en una sola respuesta, para que no se repita al recargar. Así el usuario no tiene que buscar el contacto para saber si la acción funcionó. Las pantallas, la paleta y las decisiones están documentadas en `docs/diseno.md`, con un SVG editable en `docs/diseno.svg`.
+Plantillas EJS y CSS propio, sin framework frontend. El borrado pide confirmación antes de enviarse y el listado admite desplazamiento horizontal en pantallas estrechas. Tras crear, editar o eliminar se muestra un aviso breve guardado en la sesión y consumido en una sola respuesta, para que no se repita al recargar. Así el usuario no tiene que buscar el contacto para saber si la acción funcionó. Las pantallas, la paleta y las decisiones están documentadas en `docs/diseno.md`, con el diseño editable en [Figma](https://www.figma.com/design/y3bCaDSz5lPHhBlLFQ10wC/HNC-Gestor-de-Contactos-%E2%80%93-Dise%C3%B1o?node-id=0-1&t=eNO7oI2j3urYKxbD-1).
 
 ## Cómo trabajé con la IA
 
