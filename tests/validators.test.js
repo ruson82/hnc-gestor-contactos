@@ -63,6 +63,24 @@ test('el correo rechaza casos borde', () => {
   });
 });
 
+test('el dominio se valida por forma, no por proveedor', () => {
+  const aceptados = [
+    ['Juan@Empresa.COM.PE', 'juan@empresa.com.pe'],
+    ['usuario+facturas@gmail.com', 'usuario+facturas@gmail.com'],
+    ['compras@proveedor.com', 'compras@proveedor.com']
+  ];
+
+  aceptados.forEach(([entrada, esperado]) => {
+    const errores = [];
+    assert.equal(v.validarCorreo(entrada, errores), esperado);
+    assert.equal(errores.length, 0, `debería aceptar: ${entrada}`);
+  });
+
+  const errores = [];
+  v.validarCorreo('ana@ejemplo..com', errores);
+  assert.equal(errores.length, 1);
+});
+
 test('un contacto sin teléfono ni correo se rechaza', () => {
   const resultado = v.validarContacto(contactoBase({ telefonos: [], correos: [] }), fotoValida());
   assert.ok(resultado.errores.some((e) => e.includes('al menos un teléfono o un correo')));

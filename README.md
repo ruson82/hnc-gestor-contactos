@@ -38,7 +38,7 @@ npm test
 | DNI de exactamente 8 dígitos y **único** | `validators.js` y `UNIQUE` + `CHECK` en `schema.sql` | El problema original eran contactos duplicados en hojas de cálculo. La restricción en la base de datos evita que un descuido o una respuesta concurrente rompa la regla. |
 | Nombres y apellidos entre 2 y 80 caracteres | `validators.js` y `CHECK` | Evita registros vacíos o desproporcionados. |
 | Teléfono peruano: 9 dígitos empezando en 9 (celular) o 7 dígitos empezando en 0 (fijo, ej. `0123456`) | `validators.js` | El contexto es Perú; se definió un formato explicable en lugar de aceptar cualquier texto. |
-| Correo válido y único por contacto | `validators.js` y `UNIQUE (contact_id, correo)` | Se normaliza a minúsculas para que `A@x.com` y `a@x.com` no sean dos registros distintos. Se rechazan puntos consecutivos o en los extremos, etiquetas de dominio vacías y TLD de un carácter. |
+| Correo válido y único por contacto | `validators.js` y `UNIQUE (contact_id, correo)` | Se normaliza a minúsculas para que `A@x.com` y `a@x.com` no sean dos registros distintos. Se rechazan puntos consecutivos o en los extremos, etiquetas de dominio vacías y TLD de un carácter. El dominio se valida por **forma**, sin exigir un proveedor concreto: el sistema debe admitir correos corporativos de clientes y proveedores. |
 | Al menos un teléfono o un correo | `validators.js` | Un contacto sin medio de contacto no cumple la función del sistema. |
 | Foto JPEG o PNG obligatoria, máximo 2 MB | `validators.js` con firma real de bytes | No basta con creer la extensión: se comprueba que el contenido coincide con el tipo declarado. |
 | Cada contacto pertenece a un usuario | columna `user_id` y filtro en **todas** las consultas, incluida `/fotos/:id` | El caso dice que «cualquiera puede ver todo». Un contacto ajeno devuelve 404, también en la foto. |
@@ -98,7 +98,7 @@ Correcciones durante la revisión: se colocó el middleware de `multer` antes de
 
 Cómo se verificó:
 
-1. `npm test`: 12 pruebas con `node:test` sobre DNI, teléfonos, correos (incluidos casos borde), foto, duplicados, `CHECK`, `CASCADE` y dueño.
+1. `npm test`: 13 pruebas con `node:test` sobre DNI, teléfonos, correos (casos borde y dominios corporativos), foto, duplicados, `CHECK`, `CASCADE` y dueño.
 2. Prueba manual con `curl` y cookie jar: login (302 a `/contactos`), alta con foto (302 al detalle), listado, detalle (200), foto (200 `image/png`), borrado (302), DNI inválido (400 con mensaje), petición sin CSRF (403), contacto ajeno (404) y sin sesión (302 a `/login`).
 3. Consultas directas con `sqlite3` para comprobar tablas y restricciones.
 4. `curl -I http://localhost:3000/login` para comprobar las tres cabeceras HTTP de seguridad.
