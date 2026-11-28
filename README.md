@@ -76,6 +76,10 @@ La alta, la edición y sus teléfonos/correos se guardan dentro de una **transac
 - Sin claves en el repositorio: `.env` está en `.gitignore` y se entrega `.env.example`.
 - Cabeceras HTTP de seguridad aplicadas por `src/headers.js`: `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY` y `Referrer-Policy: no-referrer`.
 
+### Interfaz
+
+Plantillas EJS y CSS propio, sin framework frontend. El borrado pide confirmación antes de enviarse y el listado admite desplazamiento horizontal en pantallas estrechas. Tras crear, editar o eliminar se muestra un aviso breve guardado en la sesión y consumido en una sola respuesta, para que no se repita al recargar. Así el usuario no tiene que buscar el contacto para saber si la acción funcionó.
+
 ## Cómo trabajé con la IA
 
 Se usó **OpenCode** con el modelo `Big Pickle` como agente de desarrollo. El archivo `AGENTS.md` del repositorio contiene las instrucciones que lo guiaron: responder en español, validar en servidor, dueño por contacto, foto como BLOB, sesión en SQLite, commits pequeños y sin secretos.
@@ -98,12 +102,14 @@ Cómo se verificó:
 2. Prueba manual con `curl` y cookie jar: login (302 a `/contactos`), alta con foto (302 al detalle), listado, detalle (200), foto (200 `image/png`), borrado (302), DNI inválido (400 con mensaje), petición sin CSRF (403), contacto ajeno (404) y sin sesión (302 a `/login`).
 3. Consultas directas con `sqlite3` para comprobar tablas y restricciones.
 4. `curl -I http://localhost:3000/login` para comprobar las tres cabeceras HTTP de seguridad.
+5. Recorrido en navegador: crear, editar y borrar un contacto comprobando el aviso correspondiente y que desaparece al recargar.
 
 ## Qué agregué por mi cuenta («Tu propuesta»)
 
 1. **Dueño por contacto:** `user_id` en cada contacto y filtro en todas las consultas. Ataca directamente el problema de que «cualquiera puede ver todo» del enunciado, y evita IDOR. Coste bajo y se explica solo.
 2. **Pruebas automatizadas de las reglas:** son la evidencia de que el código generado por IA fue verificado, no simplemente aceptado.
 3. **Cabeceras HTTP de seguridad:** tres líneas en un middleware propio, sin dependencias. Reducen el riesgo de *clickjacking* y de adivinanza de tipos MIME, y se explican en una frase cada una.
+4. **Avisos de confirmación:** aprovechan la sesión que ya existía; no añaden dependencias y hacen visible el resultado de cada acción.
 
 **Qué dejé fuera y por qué:** Angular, Stripe, roles complejos, JWT, Docker/Kubernetes y búsqueda de texto completo. El enunciado prefiere algo pequeño, bien pensado y que se pueda explicar; cada una de esas piezas añadiría superficie sin mejorar las seis pistas pedidas.
 

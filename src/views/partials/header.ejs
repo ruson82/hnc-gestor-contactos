@@ -18,3 +18,8 @@
     <% } %>
   </header>
   <main>
+    <% if (flash) { %>
+      <div class="aviso <%= flash.tipo === 'error' ? 'aviso-error' : 'aviso-exito' %>" role="status">
+        <%= flash.mensaje %>
+      </div>
+    <% } %>

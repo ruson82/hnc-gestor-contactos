@@ -5,13 +5,17 @@
 <a class="boton" href="/contactos/nuevo">Nuevo contacto</a>
 
 <form class="buscar" method="get" action="/contactos">
-  <input name="q" value="<%= q %>" placeholder="Buscar por nombre, apellido o DNI">
+  <input name="q" value="<%= q %>" placeholder="Buscar por nombre, apellido o DNI" aria-label="Buscar contactos">
   <button type="submit">Buscar</button>
 </form>
 
 <% if (contactos.length === 0) { %>
-  <p>No hay contactos que coincidan.</p>
+  <div class="vacio">
+    <p>No hay contactos que coincidan.</p>
+    <a href="/contactos/nuevo">Crear el primero</a>
+  </div>
 <% } else { %>
+  <div class="contenedor-tabla">
   <table>
     <thead>
       <tr><th>Foto</th><th>Nombres</th><th>Apellidos</th><th>DNI</th><th>Acciones</th></tr>
@@ -35,5 +39,6 @@
       <% }); %>
     </tbody>
   </table>
+  </div>
 <% } %>
 <%- include('../partials/footer') %>

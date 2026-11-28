@@ -81,6 +81,7 @@ router.post('/contactos', procesarFoto, verificarToken, (req, res) => {
       guardarMedios(nuevoId, valores.telefonos, valores.correos);
       return nuevoId;
     })();
+    req.session.flash = { tipo: 'exito', mensaje: 'Contacto creado correctamente.' };
     return res.redirect(`/contactos/${id}`);
   } catch (error) {
     if (String(error.message).includes('UNIQUE')) {
@@ -147,6 +148,7 @@ router.post('/contactos/:id/editar', procesarFoto, verificarToken, (req, res) =>
       );
       guardarMedios(id, valores.telefonos, valores.correos);
     })();
+    req.session.flash = { tipo: 'exito', mensaje: 'Contacto actualizado correctamente.' };
     return res.redirect(`/contactos/${id}`);
   } catch (error) {
     if (String(error.message).includes('UNIQUE')) {
@@ -164,6 +166,7 @@ router.post('/contactos/:id/editar', procesarFoto, verificarToken, (req, res) =>
 
 router.post('/contactos/:id/eliminar', verificarToken, (req, res) => {
   consultas.borrarContacto.run(Number(req.params.id), req.session.usuario.id);
+  req.session.flash = { tipo: 'exito', mensaje: 'Contacto eliminado correctamente.' };
   return res.redirect('/contactos');
 });
 

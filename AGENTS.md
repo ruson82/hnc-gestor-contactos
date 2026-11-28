@@ -20,6 +20,7 @@ Se necesita un sistema web sencillo para gestionar contactos de clientes y prove
 10. Las consultas a la base de datos siempre usan parámetros, nunca concatenación de texto.
 11. Verificar el trabajo con `npm test`, ejecución manual de la aplicación y consultas directas a SQLite.
 12. Añadir cabeceras HTTP de seguridad (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`) sin dependencias externas.
+13. Mostrar una confirmación breve tras crear, editar o eliminar contactos, guardada en la sesión y consumida en una sola respuesta.
 
 ## Decisiones de stack
 

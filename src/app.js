@@ -39,6 +39,8 @@ app.use(session({
 app.use(generarToken);
 app.use((req, res, next) => {
   res.locals.usuario = req.session.usuario ?? null;
+  res.locals.flash = req.session.flash ?? null;
+  delete req.session.flash;
   next();
 });
 
