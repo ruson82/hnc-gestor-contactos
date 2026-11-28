@@ -19,6 +19,7 @@ Se necesita un sistema web sencillo para gestionar contactos de clientes y prove
 9. La sesión se guarda en SQLite mediante `connect-sqlite3`, con cookie `httpOnly`, `sameSite=lax` y `secure` solo en producción.
 10. Las consultas a la base de datos siempre usan parámetros, nunca concatenación de texto.
 11. Verificar el trabajo con `npm test`, ejecución manual de la aplicación y consultas directas a SQLite.
+12. Añadir cabeceras HTTP de seguridad (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`) sin dependencias externas.
 
 ## Decisiones de stack
 
@@ -29,8 +30,9 @@ Node.js + Express + EJS + express-session + SQLite con SQL explícito (`better-s
 - `src/app.js`: configuración de Express y middleware global.
 - `src/db.js`: conexión a SQLite y compilación de consultas preparadas.
 - `src/validators.js`: reglas de negocio del servidor.
-- `src/auth.js`: registro, inicio de sesión, cierre de sesión y protección de rutas.
+- `src/routes/auth.js`: registro, inicio de sesión, cierre de sesión y protección de rutas.
 - `src/csrf.js`: token anti-CSRF basado en la sesión.
+- `src/headers.js`: cabeceras HTTP de seguridad.
 - `src/routes/`: rutas de contactos y fotos.
 - `src/views/`: plantillas EJS.
 - `db/schema.sql`: esquema relacional.

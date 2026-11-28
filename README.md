@@ -38,7 +38,7 @@ npm test
 | DNI de exactamente 8 dígitos y **único** | `validators.js` y `UNIQUE` + `CHECK` en `schema.sql` | El problema original eran contactos duplicados en hojas de cálculo. La restricción en la base de datos evita que un descuido o una respuesta concurrente rompa la regla. |
 | Nombres y apellidos entre 2 y 80 caracteres | `validators.js` y `CHECK` | Evita registros vacíos o desproporcionados. |
 | Teléfono peruano: 9 dígitos empezando en 9 (celular) o 7 dígitos empezando en 0 (fijo, ej. `0123456`) | `validators.js` | El contexto es Perú; se definió un formato explicable en lugar de aceptar cualquier texto. |
-| Correo con formato básico y único por contacto | `validators.js` y `UNIQUE (contact_id, correo)` | Se normaliza a minúsculas para que `A@x.com` y `a@x.com` no sean dos registros distintos. |
+| Correo válido y único por contacto | `validators.js` y `UNIQUE (contact_id, correo)` | Se normaliza a minúsculas para que `A@x.com` y `a@x.com` no sean dos registros distintos. Se rechazan puntos consecutivos o en los extremos, etiquetas de dominio vacías y TLD de un carácter. |
 | Al menos un teléfono o un correo | `validators.js` | Un contacto sin medio de contacto no cumple la función del sistema. |
 | Foto JPEG o PNG obligatoria, máximo 2 MB | `validators.js` con firma real de bytes | No basta con creer la extensión: se comprueba que el contenido coincide con el tipo declarado. |
 | Cada contacto pertenece a un usuario | columna `user_id` y filtro en **todas** las consultas, incluida `/fotos/:id` | El caso dice que «cualquiera puede ver todo». Un contacto ajeno devuelve 404, también en la foto. |
@@ -74,6 +74,7 @@ La alta, la edición y sus teléfonos/correos se guardan dentro de una **transac
 - Salida HTML escapada por EJS (`<%= %>`).
 - Fotos validadas por firma y servidas por `/fotos/:id` con autorización y `Cache-Control: private, no-store`; nunca se escriben en `public/`.
 - Sin claves en el repositorio: `.env` está en `.gitignore` y se entrega `.env.example`.
+- Cabeceras HTTP de seguridad aplicadas por `src/headers.js`: `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY` y `Referrer-Policy: no-referrer`.
 
 ## Cómo trabajé con la IA
 
@@ -89,18 +90,20 @@ Propuestas que se evaluaron y descartaron, con motivo:
 - **Fotos en disco:** obliga a manejar rutas, nombres aleatorios y `path traversal`. Se prefirió guardarlas como BLOB.
 - **Sesión en memoria del proceso:** se pierde al reiniciar, así que «volver al día siguiente» no quedaría demostrado. Se usó store en SQLite.
 
-Correcciones durante la revisión: se colocó el middleware de `multer` antes de la verificación de CSRF porque el token viaja en el cuerpo `multipart/form-data`; la edición reutiliza la foto guardada cuando no se sube una nueva; el título de las plantillas se asigna antes del `include` del encabezado; y el filtro por dueño se añadió también a la ruta de la foto.
+Correcciones durante la revisión: se colocó el middleware de `multer` antes de la verificación de CSRF porque el token viaja en el cuerpo `multipart/form-data`; la edición reutiliza la foto guardada cuando no se sube una nueva; el título de las plantillas se asigna antes del `include` del encabezado; y el filtro por dueño se añadió también a la ruta de la foto. En una revisión posterior se reforzó el validador de correo con casos borde y se añadieron las cabeceras HTTP de seguridad.
 
 Cómo se verificó:
 
-1. `npm test`: 11 pruebas con `node:test` sobre DNI, teléfonos, correos, foto, duplicados, `CHECK`, `CASCADE` y dueño.
+1. `npm test`: 12 pruebas con `node:test` sobre DNI, teléfonos, correos (incluidos casos borde), foto, duplicados, `CHECK`, `CASCADE` y dueño.
 2. Prueba manual con `curl` y cookie jar: login (302 a `/contactos`), alta con foto (302 al detalle), listado, detalle (200), foto (200 `image/png`), borrado (302), DNI inválido (400 con mensaje), petición sin CSRF (403), contacto ajeno (404) y sin sesión (302 a `/login`).
 3. Consultas directas con `sqlite3` para comprobar tablas y restricciones.
+4. `curl -I http://localhost:3000/login` para comprobar las tres cabeceras HTTP de seguridad.
 
 ## Qué agregué por mi cuenta («Tu propuesta»)
 
 1. **Dueño por contacto:** `user_id` en cada contacto y filtro en todas las consultas. Ataca directamente el problema de que «cualquiera puede ver todo» del enunciado, y evita IDOR. Coste bajo y se explica solo.
 2. **Pruebas automatizadas de las reglas:** son la evidencia de que el código generado por IA fue verificado, no simplemente aceptado.
+3. **Cabeceras HTTP de seguridad:** tres líneas en un middleware propio, sin dependencias. Reducen el riesgo de *clickjacking* y de adivinanza de tipos MIME, y se explican en una frase cada una.
 
 **Qué dejé fuera y por qué:** Angular, Stripe, roles complejos, JWT, Docker/Kubernetes y búsqueda de texto completo. El enunciado prefiere algo pequeño, bien pensado y que se pueda explicar; cada una de esas piezas añadiría superficie sin mejorar las seis pistas pedidas.
 

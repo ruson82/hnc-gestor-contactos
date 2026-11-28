@@ -7,11 +7,14 @@ const express = require('express');
 const session = require('express-session');
 const SQLiteStore = require('connect-sqlite3')(session);
 const { generarToken } = require('./csrf');
+const cabecerasSeguras = require('./headers');
 const { router: rutasAuth } = require('./routes/auth');
 const rutasContactos = require('./routes/contacts');
 
 const app = express();
 const rutaDb = path.resolve(process.cwd(), process.env.DB_PATH || './data/contactos.db');
+
+app.use(cabecerasSeguras);
 
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
