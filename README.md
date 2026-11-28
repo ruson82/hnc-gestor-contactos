@@ -98,7 +98,7 @@ Correcciones durante la revisión: se colocó el middleware de `multer` antes de
 
 Cómo se verificó:
 
-1. `npm test`: 13 pruebas con `node:test` sobre DNI, teléfonos, correos (casos borde y dominios corporativos), foto, duplicados, `CHECK`, `CASCADE` y dueño.
+1. `npm test`: 14 pruebas con `node:test` sobre usuario y contraseña de registro, DNI, teléfonos, correos (casos borde y dominios corporativos), foto, duplicados, `CHECK`, `CASCADE` y dueño.
 2. Prueba manual con `curl` y cookie jar: login (302 a `/contactos`), alta con foto (302 al detalle), listado, detalle (200), foto (200 `image/png`), borrado (302), DNI inválido (400 con mensaje), petición sin CSRF (403), contacto ajeno (404) y sin sesión (302 a `/login`).
 3. Consultas directas con `sqlite3` para comprobar tablas y restricciones.
 4. `curl -I http://localhost:3000/login` para comprobar las tres cabeceras HTTP de seguridad.

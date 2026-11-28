@@ -22,6 +22,23 @@ function contactoBase(cambios = {}) {
   };
 }
 
+test('el registro valida usuario y contraseña', () => {
+  const errores = [];
+  assert.equal(v.validarUsername('demo_user.1', errores), 'demo_user.1');
+  assert.equal(v.validarPassword('Demo12345!', errores), 'Demo12345!');
+  assert.equal(errores.length, 0);
+
+  ['ab', 'usuario con espacio', 'ñandú'].forEach((usuario) => {
+    const erroresUsuario = [];
+    v.validarUsername(usuario, erroresUsuario);
+    assert.equal(erroresUsuario.length, 1, `debería rechazar usuario: ${usuario}`);
+  });
+
+  const erroresClave = [];
+  v.validarPassword('corta', erroresClave);
+  assert.equal(erroresClave.length, 1);
+});
+
 test('el DNI acepta 8 dígitos y rechaza otros formatos', () => {
   assert.deepEqual(v.validarDni('12345678', []), '12345678');
   const errores = [];
