@@ -4,7 +4,7 @@
 
 El diseño se implementó directamente con **EJS + CSS propio**, sin un proyecto de maquetación separado. Este archivo y `diseno.svg` documentan las pantallas y los estilos para que puedan revisarse, y el SVG puede importarse a Figma si se necesita un archivo editable.
 
-Archivo editable: [`diseno.svg`](./diseno.svg)
+Vista previa: [`diseno.png`](./diseno.png) — Archivo editable: [`diseno.svg`](./diseno.svg)
 
 ## Pantallas
 
@@ -37,7 +37,7 @@ Tipografía: `Inter` o, en su defecto, la fuente del sistema.
 
 ## Cómo importarlo a Figma
 
-1. Descargar `diseno.svg` desde el repositorio.
+1. Descargar `diseno.png` (vista previa) o `diseno.svg` (vectores) desde el repositorio.
 2. Crear un archivo nuevo en Figma.
 3. Arrastrar el SVG al lienzo; Figma lo convierte en vectores editables.
 4. Compartir con **«Cualquier persona con el enlace puede ver»**.
